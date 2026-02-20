@@ -1,0 +1,158 @@
+/* =============================
+   🔹 إعدادات عامة
+============================= */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  transition: all 0.4s ease;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f5f5f5;
+  color: #111;
+  opacity: 0;
+  transition: opacity 1s ease-in, 
+  background 0.4s, color 0.4s;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+/* الصندوق الرئيسي */
+.crud {
+  width: 80%;
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* العنوان */
+.head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.head h2 { font-size: 28px; color: #333; }
+.head p { color: #777; margin-top: 5px; }
+
+/* الإدخالات */
+.input input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.input input:focus { border-color: #007bff; }
+
+/* مجموعة السعر */
+.price {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.price small {
+  background: #a00d02;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* زر Create / Update */
+#submit {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#submit:hover { background: #0056b3; }
+
+/* البحث */
+.searchBlock { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.btnSearch { display: flex; gap: 10px; }b
+.btnSearch button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #17a2b8;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btnSearch button:hover { background: #138496; }
+
+/* الجدول */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+table th, table td { padding: 10px; border: 1px solid #ccc; }
+table th { background: #007bff; color: white; }
+table tr:nth-child(even) { background: #f9f9f9; }
+
+/* أزرار الجدول */
+#update { background: #28a745; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; }
+#delete { background: #dc3545; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; }
+#update:hover { background: #218838; }
+#delete:hover { background: #c82333; }
+
+/* زر حذف الكل */
+#deleteAll button {
+  width: 100%;
+  margin: 15px 0;
+  padding: 10px;
+  background: #dc3545;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+#deleteAll button:hover { background: #b02a37; }
+
+/* 🔹 زر الوضع الداكن ثابت */
+#modeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #eee;
+  color: #222;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+#modeToggle:hover { transform: scale(1.08); }
+
+/* 🔹 الوضع الداكن */
+body.dark {
+  background: #121212;
+  color: #f1f1f1;
+}
+body.dark .crud { background: #1e1e1e; box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+body.dark input, body.dark table, body.dark #submit, body.dark .btnSearch button { background: #2a2a2a; color: #f1f1f1; border-color: #444; }
+body.dark input::placeholder { color: #aaa; }
+body.dark table th { background: #333; }
+body.dark table tr:nth-child(even) { background: #2a2a2a; }
+body.dark #update { background: #1565c0; }
+body.dark #delete { background: #b71c1c; }
+body.dark #deleteAll button { background: #c62828; }
+body.dark #modeToggle { background: #222; color: #f1f1f1; border: 1px solid #666; }
